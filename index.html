@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ThoughtSpace — A modern blog platform" />
+  <title>ThoughtSpace | Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══ NAVBAR ══════════════════════════════════════════ -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#" class="logo" id="logo-link" aria-label="ThoughtSpace home">
+        Thought<span>Space</span>
+      </a>
+      <div class="nav-right">
+        <button class="icon-btn" id="search-toggle" aria-label="Toggle search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="btn-write" id="open-write-modal">✏️ Write</button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#" data-section="home" class="nav-tab active">Home</a></li>
+        <li><a href="#" data-section="trending">Trending</a></li>
+      </ul>
+    </div>
+    <div class="search-bar-wrap" id="search-bar-wrap" hidden>
+      <div class="search-bar-inner container">
+        <input type="search" id="search-input" placeholder="Search posts by title, author or keyword…" aria-label="Search blog posts" autocomplete="off" />
+        <button class="icon-btn" id="search-clear" aria-label="Clear search">✕</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ════════════════════════════════════════════ -->
+  <header id="hero" aria-label="Blog hero">
+    <div class="hero-decor" aria-hidden="true">
+      <div class="decor-line dl-1"></div>
+      <div class="decor-line dl-2"></div>
+      <div class="decor-circle dc-1"></div>
+    </div>
+    <div class="hero-left reveal">
+      <p class="hero-tag">Est. 2026 · Ideas Worth Reading</p>
+      <h1>Where <em>ideas</em><br/>find their voice.</h1>
+      <p class="hero-sub">A community blog for thinkers, writers, and curious minds. Read, write, and connect.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" id="hero-write-btn">Start Writing</button>
+        <button class="btn-ghost" id="hero-read-btn">Explore Posts ↓</button>
+      </div>
+    </div>
+    <div class="hero-featured reveal" id="hero-featured" aria-label="Featured post"></div>
+  </header>
+
+  <!-- ══ MAIN ════════════════════════════════════════════ -->
+  <main id="main-content">
+
+    <!-- Category Filter Bar -->
+    <section class="filter-section" aria-label="Filter by category">
+      <div class="container">
+        <div class="filter-bar reveal" role="tablist" aria-label="Blog categories" id="category-bar"></div>
+      </div>
+    </section>
+
+    <!-- Blog Grid -->
+    <section id="blog-section" aria-label="Blog posts">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="section-heading">Latest Posts</h2>
+          <span class="post-count" id="post-count"></span>
+        </div>
+        <div class="blog-grid" id="blog-grid" role="list"></div>
+        <div class="no-results" id="no-results" hidden>
+          <span class="no-results-icon">🔍</span>
+          <h3>No posts found</h3>
+          <p>Try a different search term or category.</p>
+          <button class="btn-primary" id="clear-filters-btn">Clear Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section reveal" aria-label="Newsletter signup">
+      <div class="container">
+        <div class="newsletter-card">
+          <div class="nl-text">
+            <h2>Stay in the loop.</h2>
+            <p>Get the best posts delivered to your inbox. No spam, ever.</p>
+          </div>
+          <form class="nl-form" id="nl-form" novalidate>
+            <input type="email" id="nl-email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email"/>
+            <button type="submit" class="btn-primary">Subscribe</button>
+          </form>
+          <span class="nl-msg" id="nl-msg" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ SINGLE POST VIEW ════════════════════════════════ -->
+  <div id="post-view" hidden aria-live="polite">
+    <div class="pv-topbar container">
+      <button class="back-btn" id="back-btn">← Back to Posts</button>
+      <div class="pv-actions">
+        <button class="icon-btn pv-like" id="pv-like-btn" aria-label="Like post">♡ <span id="pv-like-count">0</span></button>
+        <button class="icon-btn" id="pv-edit-btn" title="Edit post" aria-label="Edit post">✏️ Edit</button>
+        <button class="icon-btn danger" id="pv-delete-btn" title="Delete post" aria-label="Delete post">🗑️ Delete</button>
+      </div>
+    </div>
+    <div class="pv-content container" id="pv-content"></div>
+    <section class="comments-section container" aria-label="Comments">
+      <h3>Comments <span id="comments-count" class="comment-badge"></span></h3>
+      <form class="comment-form" id="comment-form" novalidate>
+        <input type="text" id="comment-author" placeholder="Your name" required aria-label="Your name" autocomplete="name"/>
+        <textarea id="comment-text" rows="3" placeholder="Share your thoughts…" required aria-label="Comment text"></textarea>
+        <button type="submit" class="btn-primary">Post Comment</button>
+        <span class="form-err" id="comment-err" role="alert"></span>
+      </form>
+      <div class="comments-list" id="comments-list" role="list"></div>
+    </section>
+  </div>
+
+  <!-- ══ WRITE / EDIT MODAL ══════════════════════════════ -->
+  <div id="write-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-title">New Post</h2>
+        <button class="icon-btn" id="close-modal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="write-form" novalidate class="write-form">
+        <div class="form-group">
+          <label for="post-title">Title *</label>
+          <input type="text" id="post-title" placeholder="An unforgettable headline…" required maxlength="120" />
+          <span class="form-err" id="title-err" role="alert"></span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="post-author">Author *</label>
+            <input type="text" id="post-author" placeholder="Your name" required />
+            <span class="form-err" id="author-err" role="alert"></span>
+          </div>
+          <div class="form-group">
+            <label for="post-category">Category *</label>
+            <select id="post-category" required>
+              <option value="">Select…</option>
+              <option value="Technology">Technology</option>
+              <option value="Lifestyle">Lifestyle</option>
+              <option value="Science">Science</option>
+              <option value="Culture">Culture</option>
+              <option value="Travel">Travel</option>
+              <option value="Health">Health</option>
+            </select>
+            <span class="form-err" id="category-err" role="alert"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="post-excerpt">Short Excerpt *</label>
+          <input type="text" id="post-excerpt" placeholder="One-line summary of your post…" required maxlength="160" />
+          <span class="form-err" id="excerpt-err" role="alert"></span>
+        </div>
+        <div class="form-group">
+          <label for="post-body">Content * <span class="label-hint">(blank line = new paragraph)</span></label>
+          <textarea id="post-body" rows="10" placeholder="Write your post here…" required></textarea>
+          <span class="form-err" id="body-err" role="alert"></span>
+        </div>
+        <div class="form-group">
+          <label>Cover Color</label>
+          <div class="color-swatches" id="color-swatches" role="group" aria-label="Cover color options">
+            <button type="button" class="swatch active" data-color="#1a1a2e" style="background:#1a1a2e" aria-label="Dark blue"></button>
+            <button type="button" class="swatch" data-color="#0f3460" style="background:#0f3460" aria-label="Navy"></button>
+            <button type="button" class="swatch" data-color="#533483" style="background:#533483" aria-label="Purple"></button>
+            <button type="button" class="swatch" data-color="#8b1a1a" style="background:#8b1a1a" aria-label="Dark red"></button>
+            <button type="button" class="swatch" data-color="#065f46" style="background:#065f46" aria-label="Forest green"></button>
+            <button type="button" class="swatch" data-color="#1e3a5f" style="background:#1e3a5f" aria-label="Dark teal"></button>
+            <button type="button" class="swatch" data-color="#4a1942" style="background:#4a1942" aria-label="Wine"></button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost" id="cancel-modal">Cancel</button>
+          <button type="submit" class="btn-primary" id="publish-btn">Publish Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══ DELETE CONFIRM MODAL ════════════════════════════ -->
+  <div id="confirm-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-box modal-sm">
+      <h2 id="confirm-title">Delete this post?</h2>
+      <p style="color:var(--clr-muted);margin-top:.5rem">This action cannot be undone. All comments will also be deleted.</p>
+      <div class="modal-footer" style="margin-top:1.5rem">
+        <button class="btn-ghost" id="confirm-cancel">Cancel</button>
+        <button class="btn-danger" id="confirm-delete">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TOAST NOTIFICATION ══════════════════════════════ -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ══ FOOTER ══════════════════════════════════════════ -->
+  <footer role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo">Thought<span>Space</span></span>
+        <p>Ideas worth reading, stories worth sharing.</p>
+      </div>
+      <div class="footer-links">
+        <strong>Categories</strong>
+        <ul id="footer-cats"></ul>
+      </div>
+      <div class="footer-links">
+        <strong>Platform</strong>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Write a Post</a></li>
+          <li><a href="#">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 ThoughtSpace · Internship Capstone Project · Built with HTML, CSS & JavaScript</p>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Scroll to top">↑</button>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
